@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Target2Triumph — production-ready open-source AMIs on AWS Marketplace. Aim. Achieve. Accelerate." />
+  <title>Target2Triumph — AWS Marketplace AMIs</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Sora:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --navy: #0a2540;
+      --navy-deep: #061828;
+      --blue: #1f6feb;
+      --blue-soft: #3b82c4;
+      --orange: #f17a1a;
+      --orange-hot: #ff8c22;
+      --gold: #f5c542;
+      --slate: #5a6577;
+      --slate-light: #8b95a5;
+      --line: rgba(10, 37, 64, 0.12);
+      --surface: rgba(255, 255, 255, 0.78);
+      --bg-top: #eef3f9;
+      --bg-mid: #f7f4ef;
+      --bg-bottom: #ffffff;
+      --radius: 14px;
+      --shadow: 0 18px 50px rgba(6, 24, 40, 0.08);
+      --max: 1080px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: "Outfit", sans-serif;
+      color: var(--navy);
+      line-height: 1.6;
+      background:
+        radial-gradient(1200px 600px at 85% -10%, rgba(241, 122, 26, 0.16), transparent 55%),
+        radial-gradient(900px 500px at -10% 20%, rgba(31, 111, 235, 0.12), transparent 50%),
+        linear-gradient(180deg, var(--bg-top) 0%, var(--bg-mid) 38%, var(--bg-bottom) 100%);
+      min-height: 100vh;
+    }
+
+    img { max-width: 100%; height: auto; display: block; }
+
+    a { color: var(--blue); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+    a:hover { color: var(--orange); }
+
+    .wrap {
+      width: min(100% - 2.5rem, var(--max));
+      margin-inline: auto;
+    }
+
+    /* Nav */
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(14px);
+      background: rgba(247, 249, 252, 0.82);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.85rem 0;
+    }
+
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      text-decoration: none;
+      color: var(--navy);
+      font-family: "Sora", sans-serif;
+      font-weight: 700;
+      font-size: 1.05rem;
+      letter-spacing: -0.02em;
+    }
+
+    .nav-brand img {
+      width: 42px;
+      height: 42px;
+      object-fit: contain;
+    }
+
+    .nav-brand span span { color: var(--orange); }
+
+    .nav-links {
+      display: flex;
+      gap: 1.25rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--slate);
+      font-weight: 500;
+      font-size: 0.95rem;
+    }
+
+    .nav-links a:hover { color: var(--navy); }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      padding: clamp(3rem, 8vw, 5.5rem) 0 clamp(3.5rem, 7vw, 5rem);
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(115deg, transparent 40%, rgba(241, 122, 26, 0.05) 70%, transparent 100%),
+        repeating-linear-gradient(
+          -18deg,
+          transparent,
+          transparent 28px,
+          rgba(10, 37, 64, 0.025) 28px,
+          rgba(10, 37, 64, 0.025) 29px
+        );
+      pointer-events: none;
+      animation: drift 28s linear infinite;
+    }
+
+    @keyframes drift {
+      from { transform: translateX(0); }
+      to { transform: translateX(-40px); }
+    }
+
+    .hero-inner {
+      position: relative;
+      display: grid;
+      justify-items: center;
+      text-align: center;
+      gap: 1.35rem;
+    }
+
+    .hero-logo {
+      width: min(340px, 78vw);
+      filter: drop-shadow(0 16px 40px rgba(10, 37, 64, 0.12));
+      animation: rise 0.9s ease-out both;
+    }
+
+    .hero h1 {
+      font-family: "Sora", sans-serif;
+      font-size: clamp(1.65rem, 3.8vw, 2.45rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.2;
+      max-width: 18ch;
+      animation: rise 0.9s ease-out 0.12s both;
+    }
+
+    .hero p {
+      color: var(--slate);
+      font-size: clamp(1.05rem, 2vw, 1.2rem);
+      max-width: 38ch;
+      animation: rise 0.9s ease-out 0.22s both;
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      justify-content: center;
+      margin-top: 0.35rem;
+      animation: rise 0.9s ease-out 0.32s both;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      padding: 0.85rem 1.35rem;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.98rem;
+      text-decoration: none;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--orange) 0%, var(--orange-hot) 55%, var(--gold) 140%);
+      color: #fff;
+      box-shadow: 0 10px 28px rgba(241, 122, 26, 0.28);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      color: #fff;
+      box-shadow: 0 14px 34px rgba(241, 122, 26, 0.38);
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--navy);
+      border: 1px solid var(--line);
+    }
+
+    .btn-secondary:hover {
+      transform: translateY(-2px);
+      color: var(--navy);
+      background: #fff;
+    }
+
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Sections */
+    section {
+      padding: clamp(3rem, 6vw, 4.5rem) 0;
+    }
+
+    .section-head {
+      max-width: 40rem;
+      margin-bottom: 2rem;
+    }
+
+    .section-head h2 {
+      font-family: "Sora", sans-serif;
+      font-size: clamp(1.55rem, 3vw, 2rem);
+      letter-spacing: -0.03em;
+      margin-bottom: 0.55rem;
+    }
+
+    .section-head p {
+      color: var(--slate);
+      font-size: 1.05rem;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--orange);
+      margin-bottom: 0.55rem;
+    }
+
+    /* Products */
+    .products {
+      display: grid;
+      gap: 1.25rem;
+    }
+
+    @media (min-width: 800px) {
+      .products { grid-template-columns: 1fr 1fr; }
+      .products .product:last-child:nth-child(odd) { grid-column: 1 / -1; max-width: 50%; }
+    }
+
+    .product {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 1.6rem 1.6rem 1.45rem;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .product:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 22px 55px rgba(6, 24, 40, 0.12);
+    }
+
+    .product h3 {
+      font-family: "Sora", sans-serif;
+      font-size: 1.2rem;
+      letter-spacing: -0.02em;
+      line-height: 1.3;
+    }
+
+    .product p {
+      color: var(--slate);
+      flex: 1;
+      font-size: 0.98rem;
+    }
+
+    .product-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .chip {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--navy);
+      background: rgba(31, 111, 235, 0.08);
+      border: 1px solid rgba(31, 111, 235, 0.15);
+      padding: 0.28rem 0.65rem;
+      border-radius: 999px;
+    }
+
+    .product-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+      margin-top: 0.35rem;
+    }
+
+    .product-actions .btn {
+      padding: 0.65rem 1.05rem;
+      font-size: 0.9rem;
+    }
+
+    /* Support */
+    .support-panel {
+      background:
+        linear-gradient(145deg, rgba(10, 37, 64, 0.96), rgba(14, 55, 95, 0.94)),
+        radial-gradient(600px 280px at 100% 0%, rgba(241, 122, 26, 0.35), transparent 60%);
+      color: #e8eef6;
+      border-radius: calc(var(--radius) + 4px);
+      padding: clamp(1.75rem, 4vw, 2.5rem);
+      box-shadow: var(--shadow);
+    }
+
+    .support-panel .eyebrow { color: var(--gold); }
+
+    .support-panel h2 {
+      font-family: "Sora", sans-serif;
+      font-size: clamp(1.55rem, 3vw, 2rem);
+      letter-spacing: -0.03em;
+      color: #fff;
+      margin-bottom: 0.65rem;
+    }
+
+    .support-panel > p {
+      color: rgba(232, 238, 246, 0.82);
+      max-width: 48ch;
+      margin-bottom: 1.75rem;
+    }
+
+    .process {
+      display: grid;
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    @media (min-width: 720px) {
+      .process { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    .step {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
+      padding: 1.15rem 1.2rem;
+    }
+
+    .step-num {
+      font-family: "Sora", sans-serif;
+      font-weight: 700;
+      font-size: 0.8rem;
+      letter-spacing: 0.08em;
+      color: var(--gold);
+      margin-bottom: 0.45rem;
+    }
+
+    .step h3 {
+      font-size: 1.05rem;
+      color: #fff;
+      margin-bottom: 0.35rem;
+    }
+
+    .step p {
+      font-size: 0.92rem;
+      color: rgba(232, 238, 246, 0.75);
+    }
+
+    .sla {
+      display: grid;
+      gap: 0.85rem;
+      margin-bottom: 2rem;
+    }
+
+    @media (min-width: 640px) {
+      .sla { grid-template-columns: 1fr 1fr; }
+    }
+
+    .sla-item {
+      border-left: 3px solid var(--orange);
+      padding-left: 0.9rem;
+    }
+
+    .sla-item strong {
+      display: block;
+      color: #fff;
+      font-size: 0.98rem;
+      margin-bottom: 0.15rem;
+    }
+
+    .sla-item span {
+      color: rgba(232, 238, 246, 0.72);
+      font-size: 0.9rem;
+    }
+
+    .contacts {
+      display: grid;
+      gap: 1rem;
+    }
+
+    @media (min-width: 720px) {
+      .contacts { grid-template-columns: 1fr 1fr; }
+    }
+
+    .contact-card {
+      background: rgba(255, 255, 255, 0.96);
+      border-radius: 12px;
+      padding: 1.15rem 1.2rem 1.25rem;
+      color: var(--navy);
+    }
+
+    .contact-card h3 {
+      font-family: "Sora", sans-serif;
+      font-size: 1rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .contact-card p {
+      color: var(--slate);
+      font-size: 0.9rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .email-img {
+      width: 100%;
+      max-width: 420px;
+      height: auto;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: #fafbfc;
+    }
+
+    /* Docs */
+    .docs {
+      display: grid;
+      gap: 0.85rem;
+    }
+
+    .doc-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 1.1rem 1.25rem;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      text-decoration: none;
+      color: var(--navy);
+      font-weight: 600;
+      transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .doc-link:hover {
+      border-color: rgba(241, 122, 26, 0.45);
+      transform: translateX(4px);
+      color: var(--navy);
+      box-shadow: 0 10px 28px rgba(6, 24, 40, 0.06);
+    }
+
+    .doc-link small {
+      display: block;
+      font-weight: 500;
+      color: var(--slate);
+      margin-top: 0.2rem;
+    }
+
+    .doc-arrow {
+      flex-shrink: 0;
+      color: var(--orange);
+      font-size: 1.25rem;
+    }
+
+    /* About strip */
+    .about {
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.45);
+    }
+
+    .about p {
+      font-size: 1.12rem;
+      color: var(--slate);
+      max-width: 48ch;
+    }
+
+    /* Footer */
+    footer {
+      padding: 2.25rem 0 2.75rem;
+      color: var(--slate-light);
+      font-size: 0.9rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem 1.5rem;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    footer a {
+      color: var(--slate);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    footer a:hover { color: var(--orange); }
+
+    @media (max-width: 560px) {
+      .nav-links { gap: 0.85rem; font-size: 0.88rem; }
+      .nav-brand span { display: none; }
+      .products .product:last-child:nth-child(odd) { max-width: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="nav-brand" href="#top">
+        <img src="assets/logo.png" alt="" width="42" height="42" />
+        <span>Target<span>2Triumph</span></span>
+      </a>
+      <nav aria-label="Primary">
+        <ul class="nav-links">
+          <li><a href="#products">Products</a></li>
+          <li><a href="#support">Support</a></li>
+          <li><a href="#docs">Docs</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="wrap hero-inner">
+        <img class="hero-logo" src="assets/logo.png" width="340" height="340" alt="Target2Triumph — Aim. Achieve. Accelerate." />
+        <h1>Production-ready open source on AWS Marketplace</h1>
+        <p>Pre-built, pre-configured AMIs so you can launch analytics and mapping workloads in minutes—not days.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="#products">View products</a>
+          <a class="btn btn-secondary" href="#support">Customer support</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="about">
+      <div class="wrap">
+        <p class="eyebrow">About</p>
+        <p>
+          Target2Triumph packages proven open-source software for one-click deployment on Amazon EC2.
+          We lower the barrier to production use with maintained images, clear documentation, and responsive marketplace support.
+        </p>
+      </div>
+    </section>
+
+    <section id="products">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">AWS Marketplace</p>
+          <h2>Products</h2>
+          <p>Subscribe on AWS Marketplace, launch an instance, and start querying or analyzing data immediately.</p>
+        </div>
+
+        <div class="products">
+          <article class="product">
+            <div class="product-meta">
+              <span class="chip">Data Analytics</span>
+              <span class="chip">Ubuntu 22.04</span>
+              <span class="chip">Overpass 0.7.x</span>
+            </div>
+            <h3>OpenStreetMap (OSM) Overpass API</h3>
+            <p>
+              A pre-built, pre-populated Overpass API server with minutely sync.
+              Optimized for high-throughput OSM queries—ideal for data mining and analytics.
+              API available at <code>/api/interpreter</code>.
+            </p>
+            <div class="product-actions">
+              <a class="btn btn-primary" href="https://aws.amazon.com/marketplace/pp/prodview-d6c5n6d6qs2c6" target="_blank" rel="noopener noreferrer">View on Marketplace</a>
+              <a class="btn btn-secondary" href="#docs">Documentation</a>
+            </div>
+          </article>
+
+          <article class="product">
+            <div class="product-meta">
+              <span class="chip">Business Intelligence</span>
+              <span class="chip">Ubuntu 24.04</span>
+              <span class="chip">Superset 6.1</span>
+            </div>
+            <h3>Apache Superset — 1-Click Production Setup</h3>
+            <p>
+              Production-ready Apache Superset with drivers for Athena, DynamoDB, Hive, MS SQL,
+              CockroachDB, Elasticsearch, BigQuery, Google Sheets, MySQL, Oracle, Snowflake, and more.
+            </p>
+            <div class="product-actions">
+              <a class="btn btn-primary" href="https://aws.amazon.com/marketplace/pp/prodview-qehcuoqkhpndk" target="_blank" rel="noopener noreferrer">View on Marketplace</a>
+              <a class="btn btn-secondary" href="https://aws-market-data-bucket.s3.us-east-1.amazonaws.com/superset/Superset+AMI+Documentation.pdf" target="_blank" rel="noopener noreferrer">AMI guide (PDF)</a>
+            </div>
+          </article>
+
+          <article class="product">
+            <div class="product-meta">
+              <span class="chip">AWS Marketplace</span>
+            </div>
+            <h3>Additional Marketplace listing</h3>
+            <p>
+              Another Target2Triumph offering on AWS Marketplace.
+              Open the listing for the latest description, pricing, and launch options.
+            </p>
+            <div class="product-actions">
+              <a class="btn btn-primary" href="https://aws.amazon.com/marketplace/pp/prodview-di6a6yqzv46z4" target="_blank" rel="noopener noreferrer">View on Marketplace</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="support">
+      <div class="wrap">
+        <div class="support-panel">
+          <p class="eyebrow">Customer support</p>
+          <h2>How we support Marketplace customers</h2>
+          <p>
+            Every AWS Marketplace subscription includes email support for installation,
+            configuration, and operational questions related to our AMIs.
+          </p>
+
+          <div class="process">
+            <div class="step">
+              <div class="step-num">STEP 01</div>
+              <h3>Email the right address</h3>
+              <p>Use the product-specific support image below so your request reaches the correct queue.</p>
+            </div>
+            <div class="step">
+              <div class="step-num">STEP 02</div>
+              <h3>Include launch details</h3>
+              <p>Share AMI version, instance type/region, and a short description of the issue or question.</p>
+            </div>
+            <div class="step">
+              <div class="step-num">STEP 03</div>
+              <h3>We triage and reply</h3>
+              <p>We acknowledge your request, investigate, and provide remediation steps or documentation links.</p>
+            </div>
+          </div>
+
+          <div class="sla">
+            <div class="sla-item">
+              <strong>Business hours</strong>
+              <span>Monday–Friday, responses typically within 1 business day</span>
+            </div>
+            <div class="sla-item">
+              <strong>Scope</strong>
+              <span>AMI launch, configuration, connectivity, and product usage guidance</span>
+            </div>
+          </div>
+
+          <div class="contacts">
+            <div class="contact-card">
+              <h3>OSM Overpass AMI support</h3>
+              <p>For the OpenStreetMap Overpass product on AWS Marketplace.</p>
+              <img
+                class="email-img"
+                src="assets/email-overpass.png"
+                width="605"
+                height="79"
+                alt="Overpass AMI support email address"
+              />
+            </div>
+            <div class="contact-card">
+              <h3>General Marketplace support</h3>
+              <p>For Apache Superset and other Target2Triumph Marketplace products.</p>
+              <img
+                class="email-img"
+                src="assets/email-marketplace.png"
+                width="690"
+                height="79"
+                alt="AWS Marketplace support email address"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="docs">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">Resources</p>
+          <h2>Documentation</h2>
+          <p>Guides and references to help you deploy and operate each product.</p>
+        </div>
+
+        <div class="docs">
+          <a class="doc-link" href="https://aws-market-data-bucket.s3.us-east-1.amazonaws.com/superset/Superset+AMI+Documentation.pdf" target="_blank" rel="noopener noreferrer">
+            <span>
+              Apache Superset AMI documentation
+              <small>Official Target2Triumph setup guide (PDF)</small>
+            </span>
+            <span class="doc-arrow" aria-hidden="true">→</span>
+          </a>
+          <a class="doc-link" href="https://dev.overpass-api.de/overpass-doc/en/" target="_blank" rel="noopener noreferrer">
+            <span>
+              Overpass API documentation
+              <small>Query language and API reference</small>
+            </span>
+            <span class="doc-arrow" aria-hidden="true">→</span>
+          </a>
+          <a class="doc-link" href="https://wiki.openstreetmap.org/wiki/Overpass_API" target="_blank" rel="noopener noreferrer">
+            <span>
+              Overpass API on OpenStreetMap Wiki
+              <small>Installation notes, areas, and community docs</small>
+            </span>
+            <span class="doc-arrow" aria-hidden="true">→</span>
+          </a>
+          <a class="doc-link" href="https://overpass-turbo.eu/" target="_blank" rel="noopener noreferrer">
+            <span>
+              Overpass Turbo
+              <small>Test your Overpass instance by pointing Turbo at http://&lt;your-ip&gt;/api</small>
+            </span>
+            <span class="doc-arrow" aria-hidden="true">→</span>
+          </a>
+          <a class="doc-link" href="https://superset.apache.org/docs/intro" target="_blank" rel="noopener noreferrer">
+            <span>
+              Apache Superset project docs
+              <small>Upstream documentation for dashboards and connectors</small>
+            </span>
+            <span class="doc-arrow" aria-hidden="true">→</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <p>© <span id="year"></span> Target2Triumph. Aim. Achieve. Accelerate.</p>
+      <p>
+        <a href="https://aws.amazon.com/marketplace/seller-profile?id=953ebd91-8264-4248-ac4a-27f35e840cfe" target="_blank" rel="noopener noreferrer">AWS Marketplace seller profile</a>
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
