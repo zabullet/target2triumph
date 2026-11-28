@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Target2Triumph — production-ready open-source AMIs on AWS Marketplace. Aim. Achieve. Accelerate." />
+  <meta name="description" content="Target2Triumph — production-ready open-source AMIs on AWS Marketplace: self-hosted OpenStreetMap Overpass, Nominatim geocoding and Valhalla routing, Apache Superset, and a collaborative LaTeX editor." />
   <title>Target2Triumph — AWS Marketplace AMIs</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -260,6 +260,33 @@
       .products { grid-template-columns: 1fr 1fr; }
       .products .product:last-child:nth-child(odd) { grid-column: 1 / -1; max-width: 50%; }
     }
+
+    .products + .group-title { margin-top: 2.75rem; }
+
+    .group-title {
+      font-family: "Sora", sans-serif;
+      font-size: 1.15rem;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.3rem;
+    }
+
+    .group-sub {
+      color: var(--slate);
+      max-width: 52ch;
+      margin-bottom: 1.25rem;
+    }
+
+    .notice {
+      margin-top: 2rem;
+      padding: 1rem 1.2rem;
+      border-left: 3px solid var(--orange);
+      background: rgba(241, 122, 26, 0.07);
+      border-radius: 0 10px 10px 0;
+      color: var(--slate);
+      font-size: 0.95rem;
+    }
+
+    .notice strong { color: var(--navy); }
 
     .product {
       background: var(--surface);
@@ -553,7 +580,7 @@
       <div class="wrap hero-inner">
         <img class="hero-logo" src="assets/logo.png" width="340" height="340" alt="Target2Triumph — Aim. Achieve. Accelerate." />
         <h1>Production-ready open source on AWS Marketplace</h1>
-        <p>Pre-built, pre-configured AMIs so you can launch analytics and mapping workloads in minutes—not days.</p>
+        <p>Pre-built, pre-configured AMIs so you can launch mapping, geocoding, routing, analytics and collaboration workloads in minutes—not days.</p>
         <div class="cta-row">
           <a class="btn btn-primary" href="#products">View products</a>
           <a class="btn btn-secondary" href="#support">Customer support</a>
@@ -579,24 +606,71 @@
           <p>Subscribe on AWS Marketplace, launch an instance, and start querying or analyzing data immediately.</p>
         </div>
 
+        <h3 class="group-title">Self-hosted OpenStreetMap stack</h3>
+        <p class="group-sub">Run the OSM services you rely on, on your own instances: no shared public servers, no rate limits and no per-request fees. They work well together.</p>
+
         <div class="products">
           <article class="product">
             <div class="product-meta">
-              <span class="chip">Data Analytics</span>
-              <span class="chip">Ubuntu 22.04</span>
-              <span class="chip">Overpass 0.7.x</span>
+              <span class="chip">OSM data queries</span>
+              <span class="chip">Ubuntu 24.04</span>
+              <span class="chip">x86_64 &amp; ARM64</span>
             </div>
             <h3>OpenStreetMap (OSM) Overpass API</h3>
             <p>
               A pre-built, pre-populated Overpass API server with minutely sync.
-              Optimized for high-throughput OSM queries—ideal for data mining and analytics.
+              Optimized for high-throughput OSM queries—ideal for data mining and analytics,
+              without the timeouts and rate limits of the public endpoints.
               API available at <code>/api/interpreter</code>.
             </p>
             <div class="product-actions">
-              <a class="btn btn-primary" href="https://aws.amazon.com/marketplace/pp/prodview-d6c5n6d6qs2c6" target="_blank" rel="noopener noreferrer">View on Marketplace</a>
+              <a class="btn btn-primary" href="https://aws.amazon.com/marketplace/pp/prodview-d6c5n6d6qs2c6" target="_blank" rel="noopener noreferrer">x86_64 on Marketplace</a>
+              <a class="btn btn-primary" href="https://aws.amazon.com/marketplace/pp/prodview-di6a6yqzv46z4" target="_blank" rel="noopener noreferrer">ARM64 (Graviton) on Marketplace</a>
               <a class="btn btn-secondary" href="#docs">Documentation</a>
             </div>
           </article>
+
+          <article class="product">
+            <div class="product-meta">
+              <span class="chip">Geocoding</span>
+              <span class="chip">Ubuntu 24.04</span>
+              <span class="chip">Nominatim 5.3</span>
+            </div>
+            <h3>Nominatim Geocoding Server</h3>
+            <p>
+              Unlimited forward and reverse geocoding on your own instance, without the 1 request per second
+              limit of the public server. A setup wizard imports any Geofabrik region, several at once or the planet,
+              and an hourly job keeps the data current. API keys or IP allowlist, optional HTTPS.
+            </p>
+            <div class="product-actions">
+              <a class="btn btn-primary" href="https://aws.amazon.com/marketplace/pp/prodview-wsuvl2jcvzsfg" target="_blank" rel="noopener noreferrer">View on Marketplace</a>
+              <a class="btn btn-secondary" href="https://aws-market-data-bucket.s3.amazonaws.com/nominatim/Nominatim%20AMI%20Documentation.pdf" target="_blank" rel="noopener noreferrer">AMI guide (PDF)</a>
+            </div>
+          </article>
+
+          <article class="product">
+            <div class="product-meta">
+              <span class="chip">Routing</span>
+              <span class="chip">Ubuntu 24.04</span>
+              <span class="chip">Valhalla 3.9</span>
+            </div>
+            <h3>Valhalla Routing Server</h3>
+            <p>
+              Your own routing engine with no per-request fees: turn-by-turn routes, time and distance matrices,
+              isochrones, map matching and route optimisation for cars, trucks, bicycles and pedestrians.
+              Scheduled rebuilds from fresh OSM data while the API keeps serving.
+            </p>
+            <div class="product-actions">
+              <a class="btn btn-primary" href="https://aws.amazon.com/marketplace/pp/prodview-6ffnyjk27r4c6" target="_blank" rel="noopener noreferrer">View on Marketplace</a>
+              <a class="btn btn-secondary" href="https://aws-market-data-bucket.s3.amazonaws.com/valhalla/Valhalla%20AMI%20Documentation.pdf" target="_blank" rel="noopener noreferrer">AMI guide (PDF)</a>
+            </div>
+          </article>
+        </div>
+
+        <h3 class="group-title">Analytics &amp; collaboration</h3>
+        <p class="group-sub">Production-ready setups of popular open-source tools for teams.</p>
+
+        <div class="products">
 
           <article class="product">
             <div class="product-meta">
@@ -617,18 +691,27 @@
 
           <article class="product">
             <div class="product-meta">
-              <span class="chip">AWS Marketplace</span>
+              <span class="chip">Collaboration</span>
+              <span class="chip">Ubuntu 24.04</span>
+              <span class="chip">Overleaf CE+ 6.3</span>
             </div>
-            <h3>Additional Marketplace listing</h3>
+            <h3>Collaborative LaTeX Editor with Sandboxed Compiles</h3>
             <p>
-              Another Target2Triumph offering on AWS Marketplace.
-              Open the listing for the latest description, pricing, and launch options.
+              Your own collaborative LaTeX editor based on Overleaf Extended Community Edition: real-time co-editing,
+              track changes, comments and version history. Every compile runs in a throwaway, network-isolated
+              TeX Live container. One wizard sets up the admin account, HTTPS and email.
             </p>
             <div class="product-actions">
-              <a class="btn btn-primary" href="https://aws.amazon.com/marketplace/pp/prodview-di6a6yqzv46z4" target="_blank" rel="noopener noreferrer">View on Marketplace</a>
+              <a class="btn btn-primary" href="https://aws.amazon.com/marketplace/pp/prodview-cgnycucnuqvba" target="_blank" rel="noopener noreferrer">View on Marketplace</a>
+              <a class="btn btn-secondary" href="https://aws-market-data-bucket.s3.amazonaws.com/overleaf/LaTeX%20Editor%20AMI%20Documentation.pdf" target="_blank" rel="noopener noreferrer">AMI guide (PDF)</a>
             </div>
           </article>
         </div>
+
+        <p class="notice">
+          <strong>Before you subscribe:</strong> AWS Marketplace needs a valid payment method on your AWS account.
+          If a subscription fails straight away, check <em>Billing and Cost Management → Payment preferences</em> in the AWS console, then try again.
+        </p>
       </div>
     </section>
 
@@ -684,8 +767,19 @@
               />
             </div>
             <div class="contact-card">
-              <h3>General Marketplace support</h3>
-              <p>For Apache Superset and other Target2Triumph Marketplace products.</p>
+              <h3>Nominatim, Valhalla &amp; LaTeX editor support</h3>
+              <p>For the Nominatim geocoding, Valhalla routing and collaborative LaTeX editor products.</p>
+              <img
+                class="email-img"
+                src="assets/email-products.png"
+                width="629"
+                height="79"
+                alt="Support email address for Nominatim, Valhalla and the LaTeX editor"
+              />
+            </div>
+            <div class="contact-card">
+              <h3>Apache Superset &amp; general support</h3>
+              <p>For Apache Superset and any other Target2Triumph Marketplace questions.</p>
               <img
                 class="email-img"
                 src="assets/email-marketplace.png"
@@ -712,6 +806,41 @@
             <span>
               Apache Superset AMI documentation
               <small>Official Target2Triumph setup guide (PDF)</small>
+            </span>
+            <span class="doc-arrow" aria-hidden="true">→</span>
+          </a>
+          <a class="doc-link" href="https://aws-market-data-bucket.s3.amazonaws.com/nominatim/Nominatim%20AMI%20Documentation.pdf" target="_blank" rel="noopener noreferrer">
+            <span>
+              Nominatim AMI documentation
+              <small>Setup wizard, API access and updates (PDF)</small>
+            </span>
+            <span class="doc-arrow" aria-hidden="true">→</span>
+          </a>
+          <a class="doc-link" href="https://aws-market-data-bucket.s3.amazonaws.com/valhalla/Valhalla%20AMI%20Documentation.pdf" target="_blank" rel="noopener noreferrer">
+            <span>
+              Valhalla AMI documentation
+              <small>Setup wizard, regions and scheduled rebuilds (PDF)</small>
+            </span>
+            <span class="doc-arrow" aria-hidden="true">→</span>
+          </a>
+          <a class="doc-link" href="https://aws-market-data-bucket.s3.amazonaws.com/overleaf/LaTeX%20Editor%20AMI%20Documentation.pdf" target="_blank" rel="noopener noreferrer">
+            <span>
+              LaTeX Editor AMI documentation
+              <small>Setup wizard, HTTPS, email and sandboxed compiles (PDF)</small>
+            </span>
+            <span class="doc-arrow" aria-hidden="true">→</span>
+          </a>
+          <a class="doc-link" href="https://nominatim.org/release-docs/latest/api/Overview/" target="_blank" rel="noopener noreferrer">
+            <span>
+              Nominatim API reference
+              <small>Search, reverse and lookup endpoints</small>
+            </span>
+            <span class="doc-arrow" aria-hidden="true">→</span>
+          </a>
+          <a class="doc-link" href="https://valhalla.github.io/valhalla/api/" target="_blank" rel="noopener noreferrer">
+            <span>
+              Valhalla API reference
+              <small>Route, matrix, isochrone and map-matching endpoints</small>
             </span>
             <span class="doc-arrow" aria-hidden="true">→</span>
           </a>
