@@ -444,6 +444,7 @@
 
     @media (min-width: 720px) {
       .contacts { grid-template-columns: 1fr 1fr; }
+      .contact-card:only-child { grid-column: 1 / -1; }
     }
 
     .contact-card {
@@ -617,7 +618,7 @@
             </div>
             <h3>OpenStreetMap (OSM) Overpass API</h3>
             <p>
-              The Overpass API lets you search OpenStreetMap data with detailed queries, such as every pharmacy in a city or every road of a certain type. Our image comes with the data already loaded and keeps it in sync with OpenStreetMap every minute. It is tuned for heavy query loads, so it suits data mining and analytics without the timeouts and rate limits of the public servers. Once it is running, you can send your queries to <code>/api/interpreter</code> on your instance.
+              The Overpass API lets you search OpenStreetMap data with detailed queries, such as every pharmacy near a given location, or every road of a certain type. Our image comes with the data already loaded and keeps it in sync with OpenStreetMap every minute. It is tuned for heavy query loads, so it suits data mining and analytics without the timeouts and rate limits of the public servers. Once it is running, you can send your queries to <code>/api/interpreter</code> on your instance.
             </p>
             <div class="product-actions">
               <a class="btn btn-primary" href="https://aws.amazon.com/marketplace/pp/prodview-d6c5n6d6qs2c6" target="_blank" rel="noopener noreferrer">x86_64 on Marketplace</a>
@@ -732,8 +733,8 @@
           <div class="process">
             <div class="step">
               <div class="step-num">STEP 01</div>
-              <h3>Email the right address</h3>
-              <p>Each product has its own support address, shown below. Using the right one means your request reaches the right people.</p>
+              <h3>Email our support team</h3>
+              <p>Write to our support address, shown below, and tell us which product your question is about.</p>
             </div>
             <div class="step">
               <div class="step-num">STEP 02</div>
@@ -760,36 +761,14 @@
 
           <div class="contacts">
             <div class="contact-card">
-              <h3>OSM Overpass AMI support</h3>
-              <p>Write to this address about the OpenStreetMap Overpass products.</p>
-              <img
-                class="email-img"
-                src="assets/email-overpass.png"
-                width="605"
-                height="79"
-                alt="Overpass AMI support email address"
-              />
-            </div>
-            <div class="contact-card">
-              <h3>Nominatim, Valhalla, map tile server &amp; LaTeX editor support</h3>
-              <p>Write to this address about the Nominatim geocoding, Valhalla routing, TileServer GL map tile server and collaborative LaTeX editor products.</p>
+              <h3>Support for all our products</h3>
+              <p>Write to this address about any of our Marketplace products.</p>
               <img
                 class="email-img"
                 src="assets/email-products.png"
                 width="629"
                 height="79"
-                alt="Support email address for Nominatim, Valhalla, the map tile server and the LaTeX editor"
-              />
-            </div>
-            <div class="contact-card">
-              <h3>Apache Superset &amp; general support</h3>
-              <p>Write to this address about Apache Superset, or with any other question about our Marketplace products.</p>
-              <img
-                class="email-img"
-                src="assets/email-marketplace.png"
-                width="690"
-                height="79"
-                alt="AWS Marketplace support email address"
+                alt="Target2Triumph support email address"
               />
             </div>
           </div>
