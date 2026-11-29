@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Target2Triumph — production-ready open-source AMIs on AWS Marketplace: self-hosted OpenStreetMap Overpass, Nominatim geocoding, Valhalla routing and map tiles, Apache Superset, and a collaborative LaTeX editor." />
+  <meta name="description" content="Target2Triumph sells ready-to-run open-source servers on AWS Marketplace: Overpass, Nominatim, Valhalla and TileServer GL for OpenStreetMap data, Apache Superset, and a collaborative LaTeX editor." />
   <title>Target2Triumph — AWS Marketplace AMIs</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -580,7 +580,7 @@
       <div class="wrap hero-inner">
         <img class="hero-logo" src="assets/logo.png" width="340" height="340" alt="Target2Triumph — Aim. Achieve. Accelerate." />
         <h1>Production-ready open source on AWS Marketplace</h1>
-        <p>Pre-built, pre-configured AMIs so you can launch mapping, geocoding, routing, analytics and collaboration workloads in minutes—not days.</p>
+        <p>Our images come with the software already installed and configured, so you can have a mapping, geocoding, routing, analytics or collaboration server running in minutes rather than days.</p>
         <div class="cta-row">
           <a class="btn btn-primary" href="#products">View products</a>
           <a class="btn btn-secondary" href="#support">Customer support</a>
@@ -592,8 +592,7 @@
       <div class="wrap">
         <p class="eyebrow">About</p>
         <p>
-          Target2Triumph packages proven open-source software for one-click deployment on Amazon EC2.
-          We lower the barrier to production use with maintained images, clear documentation, and responsive marketplace support.
+          Target2Triumph packages proven open-source software so you can run it on Amazon EC2 without building it yourself. We build and test each image, write a clear guide for it, and answer your questions by email if you get stuck.
         </p>
       </div>
     </section>
@@ -603,11 +602,11 @@
         <div class="section-head">
           <p class="eyebrow">AWS Marketplace</p>
           <h2>Products</h2>
-          <p>Subscribe on AWS Marketplace, launch an instance, and start querying or analyzing data immediately.</p>
+          <p>Subscribe to a product on AWS Marketplace and launch an instance. Each image is either ready to use straight away or comes with a setup wizard that will guide you through the rest.</p>
         </div>
 
         <h3 class="group-title">Self-hosted OpenStreetMap stack</h3>
-        <p class="group-sub">Run the OSM services you rely on, on your own instances: no shared public servers, no rate limits and no per-request fees. They work well together.</p>
+        <p class="group-sub">These images let you run the OpenStreetMap services you rely on, on your own instances. That means no shared public servers, no rate limits and no per-request fees, and they are designed to work well together.</p>
 
         <div class="products">
           <article class="product">
@@ -618,10 +617,7 @@
             </div>
             <h3>OpenStreetMap (OSM) Overpass API</h3>
             <p>
-              A pre-built, pre-populated Overpass API server with minutely sync.
-              Optimized for high-throughput OSM queries—ideal for data mining and analytics,
-              without the timeouts and rate limits of the public endpoints.
-              API available at <code>/api/interpreter</code>.
+              The Overpass API lets you search OpenStreetMap data with detailed queries, such as every pharmacy in a city or every road of a certain type. Our image comes with the data already loaded and keeps it in sync with OpenStreetMap every minute. It is tuned for heavy query loads, so it suits data mining and analytics without the timeouts and rate limits of the public servers. Once it is running, you can send your queries to <code>/api/interpreter</code> on your instance.
             </p>
             <div class="product-actions">
               <a class="btn btn-primary" href="https://aws.amazon.com/marketplace/pp/prodview-d6c5n6d6qs2c6" target="_blank" rel="noopener noreferrer">x86_64 on Marketplace</a>
@@ -638,9 +634,7 @@
             </div>
             <h3>Nominatim Geocoding Server</h3>
             <p>
-              Unlimited forward and reverse geocoding on your own instance, without the 1 request per second
-              limit of the public server. A setup wizard imports any Geofabrik region, several at once or the planet,
-              and an hourly job keeps the data current. API keys or IP allowlist, optional HTTPS.
+              Nominatim turns addresses into map coordinates and coordinates back into addresses. The public server only allows one request a second, so if you have a lot of addresses to look up, you need your own. Our image comes with an intuitive setup wizard that will guide you through the installation, including choosing which parts of the world you need, and it handles downloading and importing the data for you. After that, the data is kept up to date automatically. We've built in security measures such as API keys and IP allowlisting, and the wizard helps you set up HTTPS.
             </p>
             <div class="product-actions">
               <a class="btn btn-primary" href="https://aws.amazon.com/marketplace/pp/prodview-wsuvl2jcvzsfg" target="_blank" rel="noopener noreferrer">View on Marketplace</a>
@@ -656,9 +650,7 @@
             </div>
             <h3>Valhalla Routing Server</h3>
             <p>
-              Your own routing engine with no per-request fees: turn-by-turn routes, time and distance matrices,
-              isochrones, map matching and route optimisation for cars, trucks, bicycles and pedestrians.
-              Scheduled rebuilds from fresh OSM data while the API keeps serving.
+              Valhalla works out routes on OpenStreetMap data for cars, trucks, bicycles and people on foot, and our image lets you run it on your own instance with no per-request fees. It gives you turn-by-turn directions, travel time and distance matrices, isochrones that show how far you can get in a given time, map matching for GPS tracks, and route optimisation. A setup wizard will guide you through choosing your regions, then downloads the data and builds the routing tiles for you. You can schedule rebuilds from fresh OpenStreetMap data, and the API keeps serving while they run. We've built in security measures such as API keys and IP allowlisting, and the wizard helps you set up HTTPS.
             </p>
             <div class="product-actions">
               <a class="btn btn-primary" href="https://aws.amazon.com/marketplace/pp/prodview-6ffnyjk27r4c6" target="_blank" rel="noopener noreferrer">View on Marketplace</a>
@@ -674,9 +666,7 @@
             </div>
             <h3>TileServer GL Map Tile Server</h3>
             <p>
-              Your own base-map tiles with no per-map-view fees: vector tiles, rendered PNG tiles and static map images
-              in three ready-made styles. A setup wizard builds tiles for any Geofabrik region, several at once or the planet,
-              and tells you how small an instance can serve them. API keys or IP allowlist, tile cache, optional HTTPS.
+              Maps on websites and in apps are built from tiles, and hosted tile services charge you every time someone views them. Our image lets you build and host your own tiles from OpenStreetMap data, so there's nothing to pay per view. It comes with three ready-made map styles and serves vector tiles, PNG tiles and static map images. A setup wizard will guide you through the installation, including choosing your regions, and builds the tiles for you. It will also guide you through choosing an instance size, so you're not paying for a bigger server than you need. We've built in security measures such as API keys and IP allowlisting, and the wizard helps you set up HTTPS.
             </p>
             <div class="product-actions">
               <a class="btn btn-primary" href="https://aws.amazon.com/marketplace/pp/prodview-banrzvblmneqk" target="_blank" rel="noopener noreferrer">View on Marketplace</a>
@@ -686,7 +676,7 @@
         </div>
 
         <h3 class="group-title">Analytics &amp; collaboration</h3>
-        <p class="group-sub">Production-ready setups of popular open-source tools for teams.</p>
+        <p class="group-sub">These images give your team ready-to-run versions of popular open-source tools.</p>
 
         <div class="products">
 
@@ -698,8 +688,7 @@
             </div>
             <h3>Apache Superset — 1-Click Production Setup</h3>
             <p>
-              Production-ready Apache Superset with drivers for Athena, DynamoDB, Hive, MS SQL,
-              CockroachDB, Elasticsearch, BigQuery, Google Sheets, MySQL, Oracle, Snowflake, and more.
+              Apache Superset lets your team explore data and build dashboards in the browser. Our image comes set up for production, with drivers already installed for Athena, DynamoDB, BigQuery, Snowflake, MySQL, Oracle, MS SQL, Hive, CockroachDB, Elasticsearch, Google Sheets and more, so you can connect to your data straight away.
             </p>
             <div class="product-actions">
               <a class="btn btn-primary" href="https://aws.amazon.com/marketplace/pp/prodview-qehcuoqkhpndk" target="_blank" rel="noopener noreferrer">View on Marketplace</a>
@@ -715,9 +704,7 @@
             </div>
             <h3>Collaborative LaTeX Editor with Sandboxed Compiles</h3>
             <p>
-              Your own collaborative LaTeX editor based on Overleaf Extended Community Edition: real-time co-editing,
-              track changes, comments and version history. Every compile runs in a throwaway, network-isolated
-              TeX Live container. One wizard sets up the admin account, HTTPS and email.
+              Our image gives you your own collaborative LaTeX editor, based on the Extended Community Edition of Overleaf. Your team can edit documents together in real time, track changes, leave comments and look back through the version history. Every compile runs in its own throwaway TeX Live container with no network access, so it is safe to open the editor to people outside your team. A setup wizard will guide you through creating the admin account and setting up HTTPS and email.
             </p>
             <div class="product-actions">
               <a class="btn btn-primary" href="https://aws.amazon.com/marketplace/pp/prodview-cgnycucnuqvba" target="_blank" rel="noopener noreferrer">View on Marketplace</a>
@@ -728,7 +715,7 @@
 
         <p class="notice">
           <strong>Before you subscribe:</strong> AWS Marketplace needs a valid payment method on your AWS account.
-          If a subscription fails straight away, check <em>Billing and Cost Management → Payment preferences</em> in the AWS console, then try again.
+          If a subscription fails straight away, check <em>Billing and Cost Management → Payment preferences</em> in the AWS console and try again.
         </p>
       </div>
     </section>
@@ -739,43 +726,42 @@
           <p class="eyebrow">Customer support</p>
           <h2>How we support Marketplace customers</h2>
           <p>
-            Every AWS Marketplace subscription includes email support for installation,
-            configuration, and operational questions related to our AMIs.
+            Every AWS Marketplace subscription includes email support. We can help you install, configure and run any of our images.
           </p>
 
           <div class="process">
             <div class="step">
               <div class="step-num">STEP 01</div>
               <h3>Email the right address</h3>
-              <p>Use the product-specific support image below so your request reaches the correct queue.</p>
+              <p>Each product has its own support address, shown below. Using the right one means your request reaches the right people.</p>
             </div>
             <div class="step">
               <div class="step-num">STEP 02</div>
-              <h3>Include launch details</h3>
-              <p>Share AMI version, instance type/region, and a short description of the issue or question.</p>
+              <h3>Tell us about your setup</h3>
+              <p>Let us know which AMI version you're running, your instance type and region, and what's going wrong or what you'd like to know.</p>
             </div>
             <div class="step">
               <div class="step-num">STEP 03</div>
-              <h3>We triage and reply</h3>
-              <p>We acknowledge your request, investigate, and provide remediation steps or documentation links.</p>
+              <h3>We look into it and reply</h3>
+              <p>We'll confirm we've received your request, look into it, and get back to you with the steps to fix it or a pointer to the right documentation.</p>
             </div>
           </div>
 
           <div class="sla">
             <div class="sla-item">
               <strong>Business hours</strong>
-              <span>Monday–Friday, responses typically within 1 business day</span>
+              <span>We work Monday to Friday and usually reply within one business day.</span>
             </div>
             <div class="sla-item">
               <strong>Scope</strong>
-              <span>AMI launch, configuration, connectivity, and product usage guidance</span>
+              <span>We help with launching, configuring and connecting to our images, and with using the products.</span>
             </div>
           </div>
 
           <div class="contacts">
             <div class="contact-card">
               <h3>OSM Overpass AMI support</h3>
-              <p>For the OpenStreetMap Overpass product on AWS Marketplace.</p>
+              <p>Write to this address about the OpenStreetMap Overpass products.</p>
               <img
                 class="email-img"
                 src="assets/email-overpass.png"
@@ -786,7 +772,7 @@
             </div>
             <div class="contact-card">
               <h3>Nominatim, Valhalla, map tile server &amp; LaTeX editor support</h3>
-              <p>For the Nominatim geocoding, Valhalla routing, TileServer GL map tile server and collaborative LaTeX editor products.</p>
+              <p>Write to this address about the Nominatim geocoding, Valhalla routing, TileServer GL map tile server and collaborative LaTeX editor products.</p>
               <img
                 class="email-img"
                 src="assets/email-products.png"
@@ -797,7 +783,7 @@
             </div>
             <div class="contact-card">
               <h3>Apache Superset &amp; general support</h3>
-              <p>For Apache Superset and any other Target2Triumph Marketplace questions.</p>
+              <p>Write to this address about Apache Superset, or with any other question about our Marketplace products.</p>
               <img
                 class="email-img"
                 src="assets/email-marketplace.png"
@@ -816,84 +802,84 @@
         <div class="section-head">
           <p class="eyebrow">Resources</p>
           <h2>Documentation</h2>
-          <p>Guides and references to help you deploy and operate each product.</p>
+          <p>Our guides walk you through setting up and running each product, and the projects' own documentation covers their APIs in depth.</p>
         </div>
 
         <div class="docs">
           <a class="doc-link" href="https://aws-market-data-bucket.s3.us-east-1.amazonaws.com/superset/Superset+AMI+Documentation.pdf" target="_blank" rel="noopener noreferrer">
             <span>
               Apache Superset AMI documentation
-              <small>Official Target2Triumph setup guide (PDF)</small>
+              <small>Our guide to setting up and running Superset (PDF)</small>
             </span>
             <span class="doc-arrow" aria-hidden="true">→</span>
           </a>
           <a class="doc-link" href="https://aws-market-data-bucket.s3.amazonaws.com/nominatim/Nominatim%20AMI%20Documentation.pdf" target="_blank" rel="noopener noreferrer">
             <span>
               Nominatim AMI documentation
-              <small>Setup wizard, API access and updates (PDF)</small>
+              <small>How to run the setup wizard, use the API and keep your data current (PDF)</small>
             </span>
             <span class="doc-arrow" aria-hidden="true">→</span>
           </a>
           <a class="doc-link" href="https://aws-market-data-bucket.s3.amazonaws.com/valhalla/Valhalla%20AMI%20Documentation.pdf" target="_blank" rel="noopener noreferrer">
             <span>
               Valhalla AMI documentation
-              <small>Setup wizard, regions and scheduled rebuilds (PDF)</small>
+              <small>How to run the setup wizard, choose regions and schedule rebuilds (PDF)</small>
             </span>
             <span class="doc-arrow" aria-hidden="true">→</span>
           </a>
           <a class="doc-link" href="https://aws-market-data-bucket.s3.amazonaws.com/tileserver/Map%20Tile%20Server%20AMI%20Documentation.pdf" target="_blank" rel="noopener noreferrer">
             <span>
               Map Tile Server AMI documentation
-              <small>Setup wizard, map styles, build vs serving size (PDF)</small>
+              <small>How to run the setup wizard, pick map styles and size your instances (PDF)</small>
             </span>
             <span class="doc-arrow" aria-hidden="true">→</span>
           </a>
           <a class="doc-link" href="https://aws-market-data-bucket.s3.amazonaws.com/overleaf/LaTeX%20Editor%20AMI%20Documentation.pdf" target="_blank" rel="noopener noreferrer">
             <span>
               LaTeX Editor AMI documentation
-              <small>Setup wizard, HTTPS, email and sandboxed compiles (PDF)</small>
+              <small>How to run the setup wizard and set up HTTPS, email and sandboxed compiles (PDF)</small>
             </span>
             <span class="doc-arrow" aria-hidden="true">→</span>
           </a>
           <a class="doc-link" href="https://nominatim.org/release-docs/latest/api/Overview/" target="_blank" rel="noopener noreferrer">
             <span>
               Nominatim API reference
-              <small>Search, reverse and lookup endpoints</small>
+              <small>The Nominatim project's guide to its search, reverse and lookup endpoints</small>
             </span>
             <span class="doc-arrow" aria-hidden="true">→</span>
           </a>
           <a class="doc-link" href="https://valhalla.github.io/valhalla/api/" target="_blank" rel="noopener noreferrer">
             <span>
               Valhalla API reference
-              <small>Route, matrix, isochrone and map-matching endpoints</small>
+              <small>The Valhalla project's guide to its route, matrix, isochrone and map-matching endpoints</small>
             </span>
             <span class="doc-arrow" aria-hidden="true">→</span>
           </a>
           <a class="doc-link" href="https://dev.overpass-api.de/overpass-doc/en/" target="_blank" rel="noopener noreferrer">
             <span>
               Overpass API documentation
-              <small>Query language and API reference</small>
+              <small>How to write Overpass queries, from the Overpass project</small>
             </span>
             <span class="doc-arrow" aria-hidden="true">→</span>
           </a>
           <a class="doc-link" href="https://wiki.openstreetmap.org/wiki/Overpass_API" target="_blank" rel="noopener noreferrer">
             <span>
               Overpass API on OpenStreetMap Wiki
-              <small>Installation notes, areas, and community docs</small>
+              <small>Community notes on installation, areas and more</small>
             </span>
             <span class="doc-arrow" aria-hidden="true">→</span>
           </a>
           <a class="doc-link" href="https://overpass-turbo.eu/" target="_blank" rel="noopener noreferrer">
             <span>
               Overpass Turbo
-              <small>Test your Overpass instance by pointing Turbo at http://&lt;your-ip&gt;/api</small>
+              <small>Test your instance by pointing Overpass Turbo at http://&lt;your-ip&gt;/api</small>
             </span>
             <span class="doc-arrow" aria-hidden="true">→</span>
           </a>
           <a class="doc-link" href="https://superset.apache.org/docs/intro" target="_blank" rel="noopener noreferrer">
             <span>
               Apache Superset project docs
-              <small>Upstream documentation for dashboards and connectors</small>
+              <small>The Superset project's own guide to dashboards and database connections</small>
             </span>
             <span class="doc-arrow" aria-hidden="true">→</span>
           </a>
