@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Target2Triumph — production-ready open-source AMIs on AWS Marketplace: self-hosted OpenStreetMap Overpass, Nominatim geocoding and Valhalla routing, Apache Superset, and a collaborative LaTeX editor." />
+  <meta name="description" content="Target2Triumph — production-ready open-source AMIs on AWS Marketplace: self-hosted OpenStreetMap Overpass, Nominatim geocoding, Valhalla routing and map tiles, Apache Superset, and a collaborative LaTeX editor." />
   <title>Target2Triumph — AWS Marketplace AMIs</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -665,6 +665,24 @@
               <a class="btn btn-secondary" href="https://aws-market-data-bucket.s3.amazonaws.com/valhalla/Valhalla%20AMI%20Documentation.pdf" target="_blank" rel="noopener noreferrer">AMI guide (PDF)</a>
             </div>
           </article>
+
+          <article class="product">
+            <div class="product-meta">
+              <span class="chip">Map tiles</span>
+              <span class="chip">Ubuntu 24.04</span>
+              <span class="chip">TileServer GL 5.7</span>
+            </div>
+            <h3>TileServer GL Map Tile Server</h3>
+            <p>
+              Your own base-map tiles with no per-map-view fees: vector tiles, rendered PNG tiles and static map images
+              in three ready-made styles. A setup wizard builds tiles for any Geofabrik region, several at once or the planet,
+              and tells you how small an instance can serve them. API keys or IP allowlist, tile cache, optional HTTPS.
+            </p>
+            <div class="product-actions">
+              <a class="btn btn-primary" href="https://aws.amazon.com/marketplace/pp/prodview-banrzvblmneqk" target="_blank" rel="noopener noreferrer">View on Marketplace</a>
+              <a class="btn btn-secondary" href="https://aws-market-data-bucket.s3.amazonaws.com/tileserver/Map%20Tile%20Server%20AMI%20Documentation.pdf" target="_blank" rel="noopener noreferrer">AMI guide (PDF)</a>
+            </div>
+          </article>
         </div>
 
         <h3 class="group-title">Analytics &amp; collaboration</h3>
@@ -767,14 +785,14 @@
               />
             </div>
             <div class="contact-card">
-              <h3>Nominatim, Valhalla &amp; LaTeX editor support</h3>
-              <p>For the Nominatim geocoding, Valhalla routing and collaborative LaTeX editor products.</p>
+              <h3>Nominatim, Valhalla, map tile server &amp; LaTeX editor support</h3>
+              <p>For the Nominatim geocoding, Valhalla routing, TileServer GL map tile server and collaborative LaTeX editor products.</p>
               <img
                 class="email-img"
                 src="assets/email-products.png"
                 width="629"
                 height="79"
-                alt="Support email address for Nominatim, Valhalla and the LaTeX editor"
+                alt="Support email address for Nominatim, Valhalla, the map tile server and the LaTeX editor"
               />
             </div>
             <div class="contact-card">
@@ -820,6 +838,13 @@
             <span>
               Valhalla AMI documentation
               <small>Setup wizard, regions and scheduled rebuilds (PDF)</small>
+            </span>
+            <span class="doc-arrow" aria-hidden="true">→</span>
+          </a>
+          <a class="doc-link" href="https://aws-market-data-bucket.s3.amazonaws.com/tileserver/Map%20Tile%20Server%20AMI%20Documentation.pdf" target="_blank" rel="noopener noreferrer">
+            <span>
+              Map Tile Server AMI documentation
+              <small>Setup wizard, map styles, build vs serving size (PDF)</small>
             </span>
             <span class="doc-arrow" aria-hidden="true">→</span>
           </a>
